@@ -942,3 +942,14 @@
   .printable-report .panel-heading p { color: #53626a !important; }
   .positive-text { color: #17694e !important; }
 }
+
+/* A laptop screen 900px tall or less: keep the profile and sign-out at the foot of the sidebar in view
+   instead of below an inner scroll. Nav links stay 42px tall, well above the 24px target minimum. */
+@media (max-height: 960px) {
+  .finance-sidebar { padding-top: 22px; }
+  .workspace-label { margin-block: 20px 14px; padding-block: 12px; }
+  .finance-sidebar .nav-link { min-height: 42px; padding-block: 8px; }
+  .sidebar-bottom { padding-top: 16px; }
+  .profile-switch { margin-top: 8px; padding-block: 14px; }
+}
+

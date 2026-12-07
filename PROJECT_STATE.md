@@ -40,3 +40,16 @@ The final full tracked-file scan covered 233 files: no prohibited private-data p
 ## Public repository publication — 15 November 2026
 
 The owner explicitly requested a public GitHub repository and an English explanation of the project. The README now opens with the product purpose, supported languages, an actual demo screenshot, core features, calculation/data safeguards and operating boundaries. Application code and financial data are unchanged. This publication concerns the source repository; it does not provision a hosted application, PostgreSQL or an email account. The final GitHub visibility and pushed commit are verified separately during handoff.
+
+## Locale numbers and labels — 8 December 2026
+
+Branch `fix/locale-numbers-and-labels`, opened as a pull request; not merged, not deployed.
+
+- Every figure on a screen now comes from Intl with the same locale tag as the amounts. An Arabic screen showed `62%`, `43%`, day tiles `10`, `01` and counts in Latin digits beside `٤٢٬٩٩١٫٠٠ ₪`; they now read `٪٦٢`, `١٠`. Hebrew, English and German were already consistent and are unchanged in digits.
+- Raw `2026-12` and `2026-12-01 — 2026-12-07` in budgets, reports and insights are now month names and one date range (`١–٧ ديسمبر ٢٠٢٦`, `1–7 December 2026`). The insights footer arrow follows the reading direction. Changes carry their sign from Intl (`+٥٠٫٠٠ ₪`, `٪١٠٠-`).
+- Counts agree with their noun in all four languages (`حساب واحد`, `حسابان`, `١١ حسابًا`, `1 account`, `חשבון אחד`, `1 Konto`).
+- Account cards no longer show `•••• 25B5`: those were the last characters of an internal record id, not an account number, on manual accounts that are not linked to any bank.
+- On screens 960px tall or less the sidebar is tighter, so the profile and sign-out stay in view at 1440×900 instead of below an inner scroll.
+
+Checks on the final commit: lint, TypeScript, 279 tests (15 new in `tests/locale-format.test.ts`), production build, all 23 browser tests against the production build, `npm audit` 0. Axe WCAG 2.0–2.2 A/AA on all 11 workspace sections at 1440 and 390px in all four languages: no violations, no horizontal overflow, no console errors. The copyright year in the footer is left in Latin digits on purpose. The images in `docs/screenshots` predate this change.
+
